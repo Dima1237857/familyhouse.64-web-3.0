@@ -250,6 +250,21 @@ document.addEventListener('change', e => { const el = e.target.closest('.cal'); 
 document.addEventListener('submit', async e => {
   const f = e.target; e.preventDefault();
   if (f.id === 'lg') { if (await store.login(f.p.value)) adm(); else $('.msg', f).textContent = 'Неверный пароль.'; return; }
+  if (f.id === 'priceForm') {
+  const date = f.date.value;
+  const price = f.price.value;
+  const r = await store.setPrice(date, price);
+  const msg = $('.msg', f);
+  if (r.error) {
+    msg.textContent = r.error;
+    msg.className = 'msg err';
+  } else {
+    msg.textContent = 'Цена сохранена!';
+    msg.className = 'msg';
+    f.reset();
+  }
+  return;
+}
   const el = f.closest('.cal'), st = el._s, msg = $('.msg', f); msg.className = 'msg';
   if (!(st.a && st.b)) { msg.classList.add('err'); msg.textContent = 'Сначала выберите даты в календаре.'; return; }
   const btn = $('[type=submit]', f); btn.disabled = true;
