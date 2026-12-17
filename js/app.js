@@ -281,7 +281,7 @@ async function adm() {
     <p>Укажите дату и новую стоимость проживания за сутки. Цена будет действовать для обоих домов вместо обычного тарифа будни/выходные.</p>
     <form id="priceForm" class="bk">
       <label>Дата <input type="date" name="date" required></label>
-      <label>Цена за сутки, ₽ <input type="number" name="price" min="1" max="10000000" step="100" placeholder="Например, 18000" required></label>
+      <label>Цена за сутки, ₽ <input type="number" name="priceValue" min="1" max="1000000" step="1" placeholder="Например, 20000" required></label>
       <button class="btn fill" type="submit">Сохранить цену</button>
       <p class="msg" id="priceMsg"></p>
     </form>
