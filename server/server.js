@@ -9,6 +9,8 @@ const ROOT = path.join(__dirname, '..');
 const DBF = path.join(__dirname, 'db.json');
 const PORT = process.env.PORT || 3000;
 const PASS = process.env.ADMIN_PASSWORD || crypto.randomBytes(4).toString('hex');
+console.log('ADMIN_PASSWORD задан:', !!process.env.ADMIN_PASSWORD);
+console.log('Длина пароля сервера:', PASS.length);
 const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TG_CHAT_ID = '1287364075';
 
