@@ -81,33 +81,7 @@ async function initDatabase() {
   if (!db.busy) db.busy = { 1: {}, 2: {} };
   if (!db.busy[1]) db.busy[1] = {};
   if (!db.busy[2]) db.busy[2] = {};
-  if (!Array.isArray(db.bookings)) db.bookings = [];
-  if (!db.datePrices || typeof db.datePrices !== 'object') db.datePrices = {};
-  core.setDatePrices(db.datePrices);
-
-  await save();
-}
-
-async function save() {
-  await pool.query(
-    `INSERT INTO app_state (id, data)
-     VALUES (1, $1::jsonb)
-     ON CONFLICT (id)
-     DO UPDATE SET data = EXCLUDED.data`,
-    [JSON.stringify(db)]
-  );
-}
-
-const clients = new Set();
-
-function busy() {
-  return {
-    1: Object.keys(db.busy[1]),
-    2: Object.keys(db.busy[2]),
-    datePrices: db.datePrices || {}
-  };
-}
-
+  if (!db.datePrices) db.datePrices = {};
 function push() {
   const message = `data: ${JSON.stringify(busy())}\n\n`;
 
