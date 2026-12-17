@@ -85,7 +85,15 @@ async function initDatabase() {
   if (!db.busy[2]) db.busy[2] = {};
   if (!db.datePrices) db.datePrices = {};
 }
-
+async function save() {
+  await pool.query(
+    `INSERT INTO app_state (id, data)
+     VALUES (1, $1::jsonb)
+     ON CONFLICT (id)
+     DO UPDATE SET data = EXCLUDED.data`,
+    [JSON.stringify(db)]
+  );
+}
 const clients = new Set();
 
 function busy() {
