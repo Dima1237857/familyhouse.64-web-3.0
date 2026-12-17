@@ -180,16 +180,16 @@ async function handle(req, res) {
   }
 
   if (p.startsWith('/api/admin/')) {
-    if (!isAdmin(req)) {
-      return send(res, 401, { error: 'Неверный пароль.' });
-    }
 
     if (p === '/api/admin/login') {
+      if (!isAdmin(req)) {
+        return send(res, 401, { error: 'Неверный пароль.' });
+      }
       return send(res, 200, { ok: true });
     }
 
-    if (p === '/api/admin/data') {
-      return send(res, 200, { bookings: db.bookings });
+    if (!isAdmin(req)) {
+      return send(res, 401, { error: 'Неверный пароль.' });
     }
 
     const b = await body(req);
