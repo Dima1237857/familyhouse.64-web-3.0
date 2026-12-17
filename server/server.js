@@ -82,6 +82,7 @@ async function initDatabase() {
   if (!db.busy[1]) db.busy[1] = {};
   if (!db.busy[2]) db.busy[2] = {};
   if (!db.datePrices) db.datePrices = {};
+}
 function push() {
   const message = `data: ${JSON.stringify(busy())}\n\n`;
 
