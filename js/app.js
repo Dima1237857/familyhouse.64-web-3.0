@@ -186,7 +186,7 @@ addEventListener('hashchange', route);
 const pad2 = n => String(n).padStart(2, '0');
 function go(sl, i) {
   const s = $$('.sd', sl), n = s.length; i = (i + n) % n; sl._i = i; sl.classList.toggle('one', n < 2);
-  s.forEach((x, k) => { x.classList.toggle('on', k === i); const im = $('img', x); if (im && !im.getAttribute('src') && [i, (i + 1) % n, (i + n - 1) % n].includes(k)) im.src = im.dataset.s; });
+  s.forEach((x, k) => { x.classList.toggle('on', k === i); const im = $('im  g', x); if (im && !im.getAttribute('src') && [i, (i + 1) % n, (i + n - 1) % n].includes(k)) im.src = im.dataset.s; });
   $('.bar i', sl).style.width = (i + 1) / n * 100 + '%'; $('.ct', sl).textContent = `${pad2(i + 1)} / ${pad2(n)}`;
 }
 let x0 = null;
