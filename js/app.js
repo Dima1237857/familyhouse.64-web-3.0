@@ -253,7 +253,7 @@ document.addEventListener('submit', async e => {
   if (f.id === 'priceForm') {
   const date = f.date.value;
   const price = f.price.value;
-  const r = await store.setPrice(date, price);
+  const r = await store.setDatePrice(date, Number(price));
   const msg = $('.msg', f);
   if (r.error) {
     msg.textContent = r.error;
